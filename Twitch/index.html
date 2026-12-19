@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Regnbue Snø">
+    <title>Mals Den</title>
+    <link rel="icon" type="image/x-icon" href="/files/Imgs/Logo/favicon.ico">
+
+    <!-- Discord Link Preview Meta Tags -->
+    <meta property="og:title" content="Mals Den" />
+    <meta property="og:description" content="The website for MalachaiHemets Den" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://malden.gg" />
+    <meta property="og:image" content="https://malden.gg/files/Imgs/Logo/Mals_Den_dark_mode.png" />
+    <meta name="theme-color" content="#c77e2a" />
+
+
+    <!-- Google Material Icons -->
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/files/CSS/Main.css">
+    <link rel="stylesheet" href="/files/CSS/Mobile/Main.css">
+    <link rel="stylesheet" href="/files/CSS/UI.css">
+    <link rel="stylesheet" href="/files/CSS/.css">
+    
+    <!-- Custom Scripts -->
+    <script type="module" data-aprilfools="false" src="/files/JS/MasterScript.js" defer></script>
+
+</head>
+<body>
+
+    <!-- The placeholder container -->
+    <div id="UIContainer"></div>
+
+    <!-- Main Body -->
+    <main id="main-body">
+        <div id="twitch-content" style="display: flex; align-items: center; gap: 12px; margin-bottom:20px;">
+            <img class="twitch-image" style="width: 150px;" src="/files/Imgs/Logo/Icon_Regular_PNG (1).png" alt="MalachaiHemet">
+            <p class="twitch-text" style="margin: 0;">MalachaiHemet <span id="stream-status">- Offline</span></p>
+
+            <!-- Keep this empty; the JavaScript script injects the player here -->
+
+
+        </div>
+        <div id="twitch-stream-wrapper" style="display: none; gap: 10px;">
+            <!-- Chat-only box on the right -->
+            <div id="twitch-chat-container"></div>
+            <!-- Your existing video player -->
+            <div id="twitch-embed"></div>
+        </div>
+
+    </main>
+
+    <script src="https://player.twitch.tv/js/embed/v1.js"></script>
+    <script>
+        const channelName = "ashtheraider";
+        const parentList = ["malden.gg", "www.malden.gg", "localhost", "127.0.0.1"]; // Replace with your domain(s)
+        var player = new Twitch.Player("twitch-embed", {
+            channel: channelName,
+            width: 854,
+            height: 480,
+            autoplay: true,
+            muted: true,
+            parent: parentList
+        });
+
+        // 2. Build the chat-only iframe using your exact channelName and parentList
+        var parentParams = parentList.map(function (p) { return "parent=" + p; }).join("&");
+        var chatIframe = document.createElement("iframe");
+        chatIframe.src = "https://twitch.tv/embed/" + channelName + "/chat?" + parentParams + "&darkpopout";
+        chatIframe.width = "350";
+        chatIframe.height = "600";
+        chatIframe.style.border = "none";
+        document.getElementById("twitch-chat-container").appendChild(chatIframe);
+
+
+        player.addEventListener(Twitch.Player.ONLINE, function () {
+            // 1. Target the wrapper with "flex" so video & chat sit side-by-side
+            document.getElementById("twitch-stream-wrapper").style.display = "flex";
+
+            var status = document.getElementById("stream-status");
+            status.textContent = "- Online";
+            status.style.color = "#00c853";
+        });
+
+        player.addEventListener(Twitch.Player.OFFLINE, function () {
+            // 2. Hide the entire wrapper when offline
+            document.getElementById("twitch-stream-wrapper").style.display = "none";
+
+            var status = document.getElementById("stream-status");
+            status.textContent = "- Offline";
+            status.style.color = "";
+        });
+
+    </script>
+
+    <style>
+        #twitch-stream-wrapper {
+            display: none; /* Toggled to "flex" by your ONLINE listener */
+            width: 100%;
+            gap: 10px;
+            align-items: stretch; /* Forces chat height to match video height automatically */
+        }
+
+        #twitch-embed {
+            width: 75%;
+            aspect-ratio: 16 / 9; /* Keeps widescreen video height proportional at any width */
+        }
+
+        #twitch-chat-container {
+            width: 25%;
+            min-width: 300px; /* Prevents chat from getting too narrow to read */
+        }
+        #twitch-choice {
+            background-color: var(--color-hover-primary);
+            border: 2px solid lightGray;
+        }
+    </style>
+
+</body>
+</html>
